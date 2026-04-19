@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Terna Engineering College</title>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:url('https://source.unsplash.com/1600x900/?college') no-repeat center/cover;
+}
+header{
+    background:rgba(0,0,0,0.7);
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+nav{
+    background:#333;
+    text-align:center;
+}
+nav a{
+    color:white;
+    padding:12px;
+    display:inline-block;
+    text-decoration:none;
+}
+nav a:hover{
+    background:#555;
+}
+section{
+    background:rgba(255,255,255,0.9);
+    margin:20px;
+    padding:20px;
+    border-radius:10px;
+}
+.box{
+    width:300px;
+    margin:40px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+}
+input,button,select{
+    width:100%;
+    padding:10px;
+    margin:5px 0;
+}
+button{
+    background:black;
+    color:white;
+    border:none;
+}
+.success{color:green;}
+.error{color:red;}
+footer{
+    background:black;
+    color:white;
+    text-align:center;
+    padding:10px;
+}
+#dashboard,#admission{display:none;}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Terna Engineering College</h1>
+<p>Student Portal</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#courses">Courses</a>
+<a href="#facilities">Facilities</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<!-- LOGIN -->
+<div id="home" class="box">
+<h3>Login</h3>
+<input type="text" id="user" placeholder="Username">
+<input type="password" id="pass" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="msg"></p>
+</div>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+<h2>Welcome to Terna Engineering College</h2>
+<p>You have successfully logged in.</p>
+<button onclick="logout()">Logout</button>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<h2>About</h2>
+<p>Terna Engineering College is a reputed institute providing quality technical education.</p>
+<p><b>Address:</b><br>
+Opposite to Nerul Railway Station (West),<br>
+Nerul, Navi Mumbai - 400706
+</p>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+<h2>Courses</h2>
+
+<select id="courseSelect">
+<option value="">-- Select Course --</option>
+<option value="comp">Computer Engineering</option>
+<option value="it">Information Technology</option>
+<option value="extc">EXTC</option>
+<option value="mech">Mechanical</option>
+<option value="civil">Civil</option>
+</select>
+
+<p id="courseDetails"></p>
+</section>
+
+<!-- ADMISSION FORM -->
+<section id="admission">
+<h2>Admission Form</h2>
+
+<input type="text" id="name" placeholder="Full Name">
+<input type="email" id="email" placeholder="Email">
+<input type="text" id="phone" placeholder="Phone">
+<input type="text" id="selectedCourse" placeholder="Selected Course" readonly>
+
+<button onclick="submitForm()">Submit</button>
+
+<p id="formMsg"></p>
+</section>
+
+<!-- FACILITIES -->
+<section id="facilities">
+<h2>Facilities</h2>
+<ul>
+<li>Modern Computer Labs</li>
+<li>Library with Digital Access</li>
+<li>Wi-Fi Campus</li>
+<li>Sports Ground & Gym</li>
+<li>Cafeteria</li>
+</ul>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2>Contact</h2>
+<p>Email: prachipatil164@gmail.com</p>
+<p>Phone: 9665540514</p>
+</section>
+
+<footer>
+<p>© 2026 Terna Engineering College</p>
+</footer>
+
+<script>
+// DEFAULT LOGIN
+if(!localStorage.getItem("user")){
+    localStorage.setItem("user","admin");
+    localStorage.setItem("pass","12345");
+}
+
+// LOGIN
+function login(){
+    let u=$("#user").val();
+    let p=$("#pass").val();
+
+    if(u==""||p==""){
+        $("#msg").text("Fill all fields").addClass("error");
+    }
+    else if(u==localStorage.getItem("user") && p==localStorage.getItem("pass")){
+        $("#msg").text("Login Successful").removeClass("error").addClass("success");
+        $("#home").hide();
+        $("#dashboard").show();
+    }
+    else{
+        $("#msg").text("Invalid Login").addClass("error");
+    }
+}
+
+// LOGOUT
+function logout(){
+    $("#dashboard").hide();
+    $("#home").show();
+}
+
+// COURSE SELECTION
+$("#courseSelect").change(function(){
+    let val=$(this).val();
+    let details="";
+    let courseName="";
+
+    if(val=="comp"){
+        details="Focus on programming, AI, and software development.";
+        courseName="Computer Engineering";
+    }
+    else if(val=="it"){
+        details="Networking, databases, and web technologies.";
+        courseName="Information Technology";
+    }
+    else if(val=="extc"){
+        details="Electronics, communication systems, IoT.";
+        courseName="EXTC";
+    }
+    else if(val=="mech"){
+        details="Machines, thermodynamics, manufacturing.";
+        courseName="Mechanical";
+    }
+    else if(val=="civil"){
+        details="Construction, structures, environmental engineering.";
+        courseName="Civil";
+    }
+
+    $("#courseDetails").text(details);
+
+    // SHOW FORM
+    $("#admission").show();
+    $("#selectedCourse").val(courseName);
+});
+
+// FORM SUBMIT
+function submitForm(){
+    let name=$("#name").val();
+    let email=$("#email").val();
+    let phone=$("#phone").val();
+    let course=$("#selectedCourse").val();
+
+    if(name=="" || email=="" || phone==""){
+        $("#formMsg").text("Please fill all fields").css("color","red");
+    }
+    else{
+        $("#formMsg").text("Admission Form Submitted Successfully!").css("color","green");
+
+        let data={name,email,phone,course};
+        localStorage.setItem("admission", JSON.stringify(data));
+
+        // EMAIL
+        let subject="Admission Enquiry";
+        let body=`Name: ${name}%0AEmail: ${email}%0APhone: ${phone}%0ACourse: ${course}`;
+        window.open(`mailto:prachipatil164@gmail.com?subject=${subject}&body=${body}`);
+
+        // WHATSAPP
+        let msg=`Hello, I am ${name}. I want admission in ${course}. My phone is ${phone}.`;
+        window.open(`https://wa.me/919665540514?text=${encodeURIComponent(msg)}`);
+    }
+}
+
+// SMOOTH SCROLL
+$("nav a").click(function(e){
+    e.preventDefault();
+    let t=$(this).attr("href");
+    $("html,body").animate({scrollTop:$(t).offset().top},500);
+});
+</script>
+
+</body>
+</html>
